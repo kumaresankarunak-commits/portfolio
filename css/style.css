@@ -1,0 +1,641 @@
+/* ==========================================
+   CYBERSECURITY PORTFOLIO SYSTEM DESIGN TOKENS
+   ========================================== */
+
+:root {
+    --bg-black: #050505;
+    --bg-dark-navy: #07111f;
+    --neon-green: #00ff88;
+    --neon-green-glow: rgba(0, 255, 136, 0.45);
+    --neon-green-alpha: rgba(0, 255, 136, 0.12);
+    --neon-cyan: #00d9ff;
+    --neon-cyan-glow: rgba(0, 217, 255, 0.45);
+    --neon-cyan-alpha: rgba(0, 217, 255, 0.12);
+    --text-white: #ffffff;
+    --text-muted: #8a9ba8;
+    --border-alpha: rgba(255, 255, 255, 0.08);
+    --transition-fast: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --font-inter: 'Inter', sans-serif;
+    --font-orbitron: 'Orbitron', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+}
+
+/* ==========================================
+   RESET & FOUNDATIONS
+   ========================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: var(--bg-black) !important;
+    color: var(--text-white) !important;
+    font-family: var(--font-inter);
+    overflow-x: hidden;
+    position: relative;
+}
+
+.selection-cyber ::selection {
+    background: var(--neon-green-alpha);
+    color: var(--neon-green);
+    text-shadow: 0 0 5px var(--neon-green-glow);
+}
+
+/* Scrollbar Design */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-black);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--bg-dark-navy);
+    border: 1px solid var(--neon-cyan);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-cyan);
+    box-shadow: 0 0 8px var(--neon-cyan-glow);
+}
+
+/* ==========================================
+   FONTS & TYPOGRAPHY
+   ========================================== */
+
+.font-orbitron {
+    font-family: var(--font-orbitron);
+    letter-spacing: 2px;
+}
+
+.font-monospace {
+    font-family: var(--font-mono);
+}
+
+.font-inter {
+    font-family: var(--font-inter);
+}
+
+.text-neon-green {
+    color: var(--neon-green) !important;
+}
+
+.text-neon-cyan {
+    color: var(--neon-cyan) !important;
+}
+
+.text-glow {
+    text-shadow: 0 0 10px currentColor;
+}
+
+.text-xs {
+    font-size: 0.785rem;
+}
+
+.text-2xs {
+    font-size: 0.7rem;
+}
+
+.text-3xs {
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   BACKGROUND CANVASES & GLOWS
+   ========================================== */
+
+#matrix-canvas {
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.15;
+}
+
+#particles-canvas {
+    z-index: 2;
+    pointer-events: none;
+}
+
+#mouse-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, rgba(0, 255, 136, 0.03) 50%, transparent 100%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease;
+}
+
+/* ==========================================
+   HACKER TERMINAL LOADING OVERLAY
+   ========================================== */
+
+#loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-black);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
+}
+
+.loader-terminal {
+    width: 100%;
+    max-width: 700px;
+    background-color: rgba(7, 17, 31, 0.95);
+    border: 1px solid var(--neon-green);
+    box-shadow: 0 0 25px var(--neon-green-alpha);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.terminal-header {
+    background-color: #0d1e33;
+    border-bottom: 1px solid var(--border-alpha);
+}
+
+.terminal-dots .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-left: 6px;
+}
+
+.terminal-body {
+    height: 320px;
+    overflow-y: auto;
+    color: var(--neon-green);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    background-color: rgba(5, 5, 5, 0.95);
+}
+
+.terminal-body::-webkit-scrollbar {
+    width: 4px;
+}
+
+/* ==========================================
+   GLASSMORPHISM & CYBER PANELS
+   ========================================== */
+
+.glass-panel {
+    background: rgba(7, 17, 31, 0.65);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    transition: var(--transition-slow);
+}
+
+.border-neon-cyan {
+    border-color: rgba(0, 217, 255, 0.3) !important;
+}
+
+.border-neon-green {
+    border-color: rgba(0, 255, 136, 0.3) !important;
+}
+
+.shadow-cyan {
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.05);
+}
+
+.shadow-green {
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.05);
+}
+
+.glow-effect:hover {
+    box-shadow: 0 0 25px rgba(0, 255, 136, 0.15);
+    border-color: var(--neon-green) !important;
+}
+
+.bg-dark-navy {
+    background-color: var(--bg-dark-navy) !important;
+}
+
+.bg-dark-navy-40 {
+    background-color: rgba(7, 17, 31, 0.4);
+}
+
+.bg-neon-green-10 {
+    background-color: var(--neon-green-alpha) !important;
+}
+
+.bg-neon-cyan-10 {
+    background-color: var(--neon-cyan-alpha) !important;
+}
+
+/* ==========================================
+   GLASSMORPHISM NAVIGATIONBAR
+   ========================================== */
+
+.glass-nav {
+    background: rgba(5, 5, 5, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    transition: var(--transition-fast);
+    z-index: 1000;
+}
+
+.glass-nav.nav-scrolled {
+    background: rgba(5, 5, 5, 0.95);
+    border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 217, 255, 0.08);
+}
+
+.navbar-brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    transition: var(--transition-fast);
+}
+
+.online-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: var(--neon-green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--neon-green);
+}
+
+.nav-link {
+    color: var(--text-white) !important;
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem !important;
+    position: relative;
+    transition: var(--transition-fast);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--neon-cyan) !important;
+    text-shadow: 0 0 8px var(--neon-cyan-glow);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 1rem;
+    width: 0;
+    height: 2px;
+    background-color: var(--neon-cyan);
+    box-shadow: 0 0 6px var(--neon-cyan);
+    transition: var(--transition-fast);
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: calc(100% - 2rem);
+}
+
+/* ==========================================
+   HERO / CLI INTERFACE
+   ========================================== */
+
+.hero-terminal {
+    position: relative;
+    border-left: 3px solid var(--neon-cyan) !important;
+}
+
+.terminal-bar {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 0.5rem;
+}
+
+.cursor-blink {
+    animation: blinker 1s step-start infinite;
+    color: var(--neon-cyan);
+}
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+.btn-cyber-green {
+    background: transparent;
+    color: var(--neon-green) !important;
+    border: 1px solid var(--neon-green);
+    box-shadow: 0 0 10px var(--neon-green-alpha);
+    transition: var(--transition-fast);
+}
+
+.btn-cyber-green:hover {
+    background: var(--neon-green);
+    color: var(--bg-black) !important;
+    box-shadow: 0 0 20px var(--neon-green-glow);
+}
+
+.btn-cyber-cyan {
+    background: transparent;
+    color: var(--neon-cyan) !important;
+    border: 1px solid var(--neon-cyan);
+    box-shadow: 0 0 10px var(--neon-cyan-alpha);
+    transition: var(--transition-fast);
+}
+
+.btn-cyber-cyan:hover {
+    background: var(--neon-cyan);
+    color: var(--bg-black) !important;
+    box-shadow: 0 0 20px var(--neon-cyan-glow);
+}
+
+.btn-cyber-outline-green {
+    background: transparent;
+    color: var(--neon-green);
+    border: 1px solid rgba(0, 255, 136, 0.4);
+    transition: var(--transition-fast);
+}
+
+.btn-cyber-outline-green:hover, .btn-cyber-outline-green.active-filter {
+    background: rgba(0, 255, 136, 0.1);
+    border-color: var(--neon-green);
+    box-shadow: 0 0 10px var(--neon-green-alpha);
+    color: var(--neon-green) !important;
+}
+
+.btn-cyber-outline-cyan {
+    background: transparent;
+    color: var(--neon-cyan);
+    border: 1px solid rgba(0, 217, 255, 0.4);
+    transition: var(--transition-fast);
+}
+
+.btn-cyber-outline-cyan:hover, .btn-cyber-outline-cyan.active-filter {
+    background: rgba(0, 217, 255, 0.1);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 10px var(--neon-cyan-glow);
+    color: var(--neon-cyan) !important;
+}
+
+.btn-cyber-sm-green {
+    background: transparent;
+    color: var(--neon-green);
+    border: 1px solid var(--neon-green);
+    border-radius: 3px;
+    padding: 0.25rem 0.75rem;
+    transition: var(--transition-fast);
+}
+
+.btn-cyber-sm-green:hover {
+    background: var(--neon-green);
+    color: var(--bg-black);
+    box-shadow: 0 0 8px var(--neon-green);
+}
+
+.btn-cyber-sm-cyan {
+    background: transparent;
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+    border-radius: 3px;
+    padding: 0.25rem 0.75rem;
+    transition: var(--transition-fast);
+}
+
+.btn-cyber-sm-cyan:hover {
+    background: var(--neon-cyan);
+    color: var(--bg-black);
+    box-shadow: 0 0 8px var(--neon-cyan);
+}
+
+/* ==========================================
+   ABOUT & STATS WIDGETS
+   ========================================== */
+
+.cyber-header .header-line {
+    width: 80px;
+    height: 3px;
+    border-radius: 2px;
+}
+
+.bg-gradient-neon {
+    background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+}
+
+.stat-card {
+    transition: var(--transition-fast);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ==========================================
+   TACTICAL SKILL MATRIX
+   ========================================== */
+
+.progress-bar-container {
+    height: 10px;
+    padding: 1px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1);
+    position: relative;
+    box-shadow: 0 0 8px currentColor;
+}
+
+/* ==========================================
+   SERVICES CARDS
+   ========================================== */
+
+.service-card {
+    border-radius: 6px;
+    transition: var(--transition-slow);
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 25px rgba(0, 255, 136, 0.1);
+}
+
+/* ==========================================
+   PROJECTS MATRIX
+   ========================================== */
+
+.project-card {
+    transition: var(--transition-slow);
+    border-radius: 6px;
+}
+
+.project-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 30px rgba(0, 217, 255, 0.12);
+}
+
+/* ==========================================
+   EXPERIENCE LOGS TIMELINE
+   ========================================== */
+
+.timeline-container {
+    padding: 2rem 0;
+}
+
+.timeline-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: linear-gradient(180deg, var(--neon-green) 0%, var(--neon-cyan) 50%, var(--neon-green) 100%);
+    transform: translateX(-50%);
+}
+
+.timeline-row {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.timeline-row:nth-child(even) {
+    justify-content: flex-end;
+}
+
+.timeline-badge {
+    position: absolute;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--bg-black);
+    border: 2px solid currentColor;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, 0);
+    z-index: 10;
+}
+
+.timeline-panel {
+    width: 45%;
+    position: relative;
+}
+
+.timeline-row:nth-child(even) .timeline-panel {
+    order: 2;
+}
+
+/* Responsive timeline for mobile layout */
+@media(max-width: 768px) {
+    .timeline-line {
+        left: 20px;
+    }
+    .timeline-row {
+        justify-content: flex-start !important;
+        padding-left: 45px;
+    }
+    .timeline-panel {
+        width: 100% !important;
+    }
+    .timeline-badge {
+        left: 20px;
+    }
+}
+
+/* ==========================================
+   CONTACT SECURE TRANSMISSION PANEL
+   ========================================== */
+
+.form-floating-cyber {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.cyber-input {
+    background-color: rgba(5, 5, 5, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: var(--text-white) !important;
+    font-family: var(--font-mono);
+    font-size: 0.9rem !important;
+    border-radius: 4px !important;
+    transition: var(--transition-fast) !important;
+}
+
+.cyber-input:focus {
+    outline: none !important;
+    border-color: var(--neon-green) !important;
+    box-shadow: 0 0 10px var(--neon-green-alpha) !important;
+}
+
+.cyber-input::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+/* ==========================================
+   ANIMATIONS & KEYFRAMES
+   ========================================== */
+
+@keyframes blinker {
+    50% { opacity: 0; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+}
+
+.animate-pulse {
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.animate-floating {
+    animation: float 5s infinite ease-in-out;
+}
+
+/* Fade animation */
+.reveal-item {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal-item.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Social icons styling */
+.social-icon {
+    display: inline-block;
+    transition: var(--transition-fast);
+}
+
+.social-icon:hover {
+    transform: translateY(-3px);
+}
+
+.hover-neon-green:hover {
+    color: var(--neon-green) !important;
+    text-shadow: 0 0 8px var(--neon-green);
+}
+
+.hover-neon-cyan:hover {
+    color: var(--neon-cyan) !important;
+    text-shadow: 0 0 8px var(--neon-cyan);
+}
